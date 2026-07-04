@@ -1,0 +1,633 @@
+<title>Duka Real Estate — Site Selection, Industrial, Storage &amp; Land</title>
+<style>
+  :root{
+    --bg:#EDEFF0;
+    --bg-alt:#DEE3E5;
+    --fg:#14181B;
+    --fg-dim:#4B5559;
+    --accent:#E07800;
+    --accent-panel:#FF9518;
+    --accent-2:#1F7E90;
+    --accent-3:#7C8894;
+    --line:rgba(20,24,27,0.16);
+    --panel-line:rgba(20,24,27,0.28);
+    --ink-solid:#14181B;
+    --font-display:'Arial Black','Arial Bold',Arial,sans-serif;
+    --font-body:Georgia,'Iowan Old Style','Times New Roman',serif;
+    --font-mono:Consolas,'SF Mono','Cascadia Mono','Courier New',monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#101315;
+      --bg-alt:#1B1F22;
+      --fg:#EDEFF0;
+      --fg-dim:#A7AFB3;
+      --accent:#FFA53A;
+      --accent-2:#4FB3C2;
+      --accent-3:#B7C0C7;
+      --line:rgba(237,239,240,0.16);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#101315;
+    --bg-alt:#1B1F22;
+    --fg:#EDEFF0;
+    --fg-dim:#A7AFB3;
+    --accent:#FFA53A;
+    --accent-2:#4FB3C2;
+    --accent-3:#B7C0C7;
+    --line:rgba(237,239,240,0.16);
+  }
+  :root[data-theme="light"]{
+    --bg:#EDEFF0;
+    --bg-alt:#DEE3E5;
+    --fg:#14181B;
+    --fg-dim:#4B5559;
+    --accent:#E07800;
+    --accent-2:#1F7E90;
+    --accent-3:#7C8894;
+    --line:rgba(20,24,27,0.16);
+  }
+
+  *{box-sizing:border-box;}
+  body{margin:0;}
+  .page{
+    background:var(--bg);
+    color:var(--fg);
+    font-family:var(--font-body);
+    line-height:1.65;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .container{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 clamp(1.25rem,4vw,3rem);
+  }
+  a{color:inherit;}
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+  }
+  h1,h2,h3{
+    font-family:var(--font-display);
+    text-transform:uppercase;
+    text-wrap:balance;
+    margin:0;
+  }
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--accent);
+  }
+  .tabular{ font-variant-numeric:tabular-nums; }
+
+  /* ---- corner-tick frame, evokes a surveyed plat / spec sheet ---- */
+  .ticked{ position:relative; }
+  .ticked::before, .ticked::after,
+  .ticked .tick-r::before, .ticked .tick-r::after{
+    content:"";
+    position:absolute;
+    width:14px;
+    height:14px;
+    border-color:currentColor;
+    border-style:solid;
+    opacity:0.55;
+  }
+  .ticked::before{ top:0; left:0; border-width:2px 0 0 2px; }
+  .ticked::after{ bottom:0; left:0; border-width:0 0 2px 2px; }
+  .ticked .tick-r::before{ top:0; right:0; border-width:2px 2px 0 0; }
+  .ticked .tick-r::after{ bottom:0; right:0; border-width:0 2px 2px 0; }
+
+  /* ---- header surface (nav + hero) : light, theme-aware ---- */
+  .header-surface{
+    background:var(--bg-alt);
+    color:var(--fg);
+  }
+
+  /* ---- cta panel (footer) : the one bold color moment, constant across themes ---- */
+  .cta-panel{
+    background:var(--accent-panel);
+    color:var(--ink-solid);
+  }
+  .cta-panel .eyebrow{ color:var(--ink-solid); opacity:0.65; }
+
+  nav.top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:1.1rem clamp(1.25rem,4vw,3rem);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:0.55rem;
+    font-family:var(--font-display);
+    font-size:1.15rem;
+    letter-spacing:0.04em;
+  }
+  .brand-mark{
+    width:1.4rem;
+    height:1.4rem;
+    border:2px solid var(--accent);
+    position:relative;
+    flex:none;
+  }
+  .brand-mark::before{
+    content:"";
+    position:absolute;
+    inset:4px;
+    border:2px solid var(--accent);
+  }
+  .nav-links{
+    display:flex;
+    gap:1.75rem;
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    list-style:none;
+    margin:0; padding:0;
+  }
+  .nav-links a{ text-decoration:none; opacity:0.85; }
+  .nav-links a:hover{ opacity:1; color:var(--accent); }
+  .nav-license{
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    letter-spacing:0.08em;
+    opacity:0.6;
+    white-space:nowrap;
+  }
+
+  .hero{
+    padding:clamp(3.5rem,10vw,6.5rem) clamp(1.25rem,4vw,3rem) clamp(3rem,7vw,5rem);
+  }
+  .hero-inner{ max-width:1120px; margin:0 auto; }
+  .hero h1{
+    font-size:clamp(2.6rem,7vw,5.2rem);
+    line-height:0.96;
+    letter-spacing:-0.01em;
+    margin:0.9rem 0 1.4rem;
+  }
+  .hero-rule{
+    width:4.5rem;
+    height:6px;
+    background:var(--accent-panel);
+    margin:0 0 1.6rem;
+  }
+  .hero-tag{
+    max-width:38rem;
+    font-family:var(--font-body);
+    font-size:1.15rem;
+    color:var(--fg-dim);
+  }
+  .hero-specs{
+    display:flex;
+    gap:2.5rem;
+    flex-wrap:wrap;
+    margin-top:2.75rem;
+    padding-top:1.75rem;
+    border-top:1px solid var(--line);
+  }
+  .hero-spec dt{
+    font-family:var(--font-mono);
+    font-size:0.68rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--fg-dim);
+    margin-bottom:0.3rem;
+  }
+  .hero-spec dd{
+    margin:0;
+    font-family:var(--font-display);
+    font-size:1.05rem;
+    letter-spacing:0.03em;
+  }
+
+  section{
+    padding:clamp(3rem,7vw,4.5rem) 0;
+    border-bottom:1px solid var(--line);
+  }
+  section:last-of-type{ border-bottom:none; }
+
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:1.5rem;
+    margin-bottom:2.25rem;
+    flex-wrap:wrap;
+  }
+  .section-head h2{ font-size:clamp(1.5rem,3vw,2.1rem); }
+
+  .sample-tag{
+    font-family:var(--font-mono);
+    font-size:0.68rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--accent);
+    border:1px dashed var(--accent);
+    padding:0.3rem 0.6rem;
+    white-space:nowrap;
+  }
+
+  /* ---- about / self-intro ---- */
+  .about{
+    display:grid;
+    grid-template-columns:minmax(0,220px) minmax(0,1fr);
+    gap:clamp(1.75rem,4vw,3.5rem);
+    align-items:start;
+  }
+  .avatar-mark{
+    aspect-ratio:1;
+    border:1px solid var(--line);
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .avatar-mark span{
+    font-family:var(--font-display);
+    font-size:3.5rem;
+    color:var(--accent);
+  }
+  .about-copy{
+    border:1px dashed var(--line);
+    padding:1.5rem 1.75rem;
+  }
+  .about-copy h3{
+    font-size:1.05rem;
+    letter-spacing:0.02em;
+    margin-bottom:0.2rem;
+  }
+  .about-role{
+    font-family:var(--font-mono);
+    font-size:0.8rem;
+    color:var(--fg-dim);
+    letter-spacing:0.04em;
+    margin-bottom:1.1rem;
+  }
+  .about-copy p{ color:var(--fg-dim); margin:0 0 0.9rem; }
+  .about-copy p:last-child{ margin-bottom:0; }
+
+  /* ---- specialties ---- */
+  .specialties{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:1.25rem;
+  }
+  .specialty{
+    background:var(--bg-alt);
+    padding:1.75rem;
+    padding-top:2.25rem;
+    min-height:220px;
+    display:flex;
+    flex-direction:column;
+  }
+  .specialty .tick-r{ position:absolute; inset:0; }
+  .specialty .cat{
+    font-family:var(--font-mono);
+    font-size:0.68rem;
+    letter-spacing:0.14em;
+    color:var(--accent);
+    margin-bottom:1rem;
+  }
+  .specialty h3{
+    font-size:1.15rem;
+    margin-bottom:0.75rem;
+  }
+  .specialty p{
+    color:var(--fg-dim);
+    font-size:0.95rem;
+    margin:0;
+  }
+  .specialty:nth-child(3n+2) .cat{ color:var(--accent-2); }
+  .specialty:nth-child(3n+3) .cat{ color:var(--accent-3); }
+
+  /* ---- closed deals ledger ---- */
+  .ledger-wrap{
+    border:1px dashed var(--accent);
+    padding:1.5rem;
+    overflow-x:auto;
+  }
+  table.ledger{
+    width:100%;
+    border-collapse:collapse;
+    min-width:640px;
+  }
+  table.ledger th{
+    text-align:left;
+    font-family:var(--font-mono);
+    font-size:0.68rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--fg-dim);
+    font-weight:400;
+    padding:0 0.75rem 0.75rem 0;
+    border-bottom:1px solid var(--line);
+  }
+  table.ledger td{
+    padding:0.85rem 0.75rem 0.85rem 0;
+    border-bottom:1px solid var(--line);
+    font-size:0.92rem;
+    vertical-align:top;
+  }
+  table.ledger tr:last-child td{ border-bottom:none; }
+  table.ledger td.num{ font-family:var(--font-mono); }
+  .status{
+    font-family:var(--font-mono);
+    font-size:0.68rem;
+    letter-spacing:0.08em;
+    padding:0.2rem 0.5rem;
+    border:1px solid var(--accent-2);
+    color:var(--accent-2);
+    white-space:nowrap;
+  }
+  .placeholder-cell{ color:var(--fg-dim); font-style:italic; }
+
+  /* ---- contact / footer ---- */
+  .contact{
+    padding:clamp(3rem,7vw,4.5rem) clamp(1.25rem,4vw,3rem);
+  }
+  .contact-inner{
+    max-width:1120px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:2.5rem;
+  }
+  .contact h2{ font-size:clamp(1.6rem,3.5vw,2.3rem); margin-bottom:1rem; }
+  .contact-lead{ opacity:0.85; max-width:28rem; }
+  .contact-fields{
+    display:grid;
+    gap:0.9rem;
+    align-content:start;
+  }
+  .field{
+    display:grid;
+    grid-template-columns:7.5rem 1fr;
+    gap:1rem;
+    padding-bottom:0.9rem;
+    border-bottom:1px solid var(--panel-line);
+    font-size:0.95rem;
+  }
+  .field dt{
+    font-family:var(--font-mono);
+    font-size:0.68rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    opacity:0.65;
+  }
+  .field dd{ margin:0; font-weight:600; }
+  .field a{ text-decoration:none; }
+  .field a:hover{ text-decoration:underline; }
+  .foot-line{
+    max-width:1120px;
+    margin:2.75rem auto 0;
+    padding-top:1.5rem;
+    border-top:1px solid var(--panel-line);
+    font-family:var(--font-mono);
+    font-size:0.7rem;
+    letter-spacing:0.04em;
+    opacity:0.65;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:0.5rem;
+  }
+
+  @media (max-width:760px){
+    .about{ grid-template-columns:1fr; }
+    .avatar-mark{ width:110px; }
+    .specialties{ grid-template-columns:1fr; }
+    .contact-inner{ grid-template-columns:1fr; }
+    .field{ grid-template-columns:6rem 1fr; }
+  }
+
+  @media (prefers-reduced-motion:no-preference){
+    .nav-links a, .field a{ transition:color 0.15s ease; }
+  }
+</style>
+
+<div class="page">
+
+  <header class="header-surface">
+    <nav class="top">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        DUKA REAL ESTATE
+      </div>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#specialties">Specialties</a></li>
+        <li><a href="#deals">Track Record</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-license">LIC. NC-266401</div>
+    </nav>
+
+    <div class="hero">
+      <div class="hero-inner">
+        <div class="eyebrow">Going Global &middot; Site Selection &middot; Real Estate Transaction &middot; Project Landing</div>
+        <h1>Duka<br>Real&nbsp;Estate</h1>
+        <div class="hero-rule" aria-hidden="true"></div>
+        <p class="hero-tag">Site selection, transaction, and project-landing support spanning industrial, storage, land, retail, and manufacturing facilities — with deep cross-border (China&ndash;U.S.) expertise for companies expanding into the U.S. market.</p>
+        <dl class="hero-specs">
+          <div class="hero-spec">
+            <dt>Brokerage</dt>
+            <dd>eXp Commercial &middot; Duka Real Estate &amp; Consulting</dd>
+          </div>
+          <div class="hero-spec">
+            <dt>License</dt>
+            <dd>NC-266401</dd>
+          </div>
+          <div class="hero-spec">
+            <dt>Direct Line</dt>
+            <dd class="tabular">919-218-7146</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section id="about">
+      <div class="section-head">
+        <h2>Broker Profile</h2>
+      </div>
+      <div class="about">
+        <div class="avatar-mark ticked" aria-hidden="true">
+          <span class="tick-r">D</span>
+        </div>
+        <div class="about-copy">
+          <h3>Daniel Cheng, PhD, CCIM</h3>
+          <div class="about-role">Founder &amp; Chairman, Duka Real Estate &amp; Consulting Services LLC · Vice President, eXp Commercial Realty</div>
+          <p>Daniel has spent 13 years in commercial real estate, holding a PhD from Duke University and the CCIM designation. He specializes in helping companies — particularly Chinese manufacturers and enterprises expanding into the U.S. — evaluate markets, select sites, and negotiate industrial, storage, land, and retail transactions from first site walk to closing table. Beyond brokerage, he provides consulting services for manufacturing landing, industrial park development, and a range of other development projects.</p>
+          <p>Daniel serves as Chairman of the North Carolina China Business Association (NCCBA) and has built a cross-border network spanning government, capital, developers, and operating companies. His track record includes an $8M+ first-North-American manufacturing production base (with a OneNC grant awarded), large-scale cold-storage and warehouse leasing, and the repositioning of a 650,000+ SF industrial asset.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="specialties">
+      <div class="section-head">
+        <h2>Specialty Areas</h2>
+      </div>
+      <div class="specialties">
+        <div class="specialty ticked">
+          <div class="tick-r"></div>
+          <div class="cat">Class — Industrial</div>
+          <h3>Industrial</h3>
+          <p>Warehouse, manufacturing, and flex buildings — leasing, dispositions, and acquisitions for owner-users and investors.</p>
+        </div>
+        <div class="specialty ticked">
+          <div class="tick-r"></div>
+          <div class="cat">Class — Storage</div>
+          <h3>Storage &amp; Cold Chain</h3>
+          <p>Self-storage, mini-warehouse, and cold-storage / cold-chain facilities, from single-site sales to portfolio and development transactions.</p>
+        </div>
+        <div class="specialty ticked">
+          <div class="tick-r"></div>
+          <div class="cat">Class — Land</div>
+          <h3>Land &amp; Development</h3>
+          <p>Raw and improved land, industrial-zoned parcels, and sites positioned for storage, industrial, or mixed-use development.</p>
+        </div>
+        <div class="specialty ticked">
+          <div class="tick-r"></div>
+          <div class="cat">Consulting — Site Selection</div>
+          <h3>Corporate &amp; Manufacturing Site Selection</h3>
+          <p>HQ and office landing, retail leasing, and manufacturing site selection for companies establishing or relocating U.S. operations.</p>
+        </div>
+        <div class="specialty ticked">
+          <div class="tick-r"></div>
+          <div class="cat">Consulting — Development</div>
+          <h3>Industrial Park JV &amp; Development</h3>
+          <p>Developer screening, landowner JV structuring, tenant recruitment, and asset repositioning for industrial park and campus projects.</p>
+        </div>
+        <div class="specialty ticked">
+          <div class="tick-r"></div>
+          <div class="cat">Consulting — Cross-Border</div>
+          <h3>China&ndash;U.S. Advisory</h3>
+          <p>Going-global strategy, capital structuring, and government / investment coordination for Chinese companies expanding into the U.S.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="deals">
+      <div class="section-head">
+        <h2>Closed Transactions</h2>
+      </div>
+      <div class="ledger-wrap">
+        <table class="ledger">
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Type</th>
+              <th>Size</th>
+              <th>Location</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Syntec Precision — 1st N. America Production Base <em>(OneNC grant awarded)</em></td>
+              <td>Manufacturing</td>
+              <td class="num tabular">82,000 SF</td>
+              <td>North Carolina</td>
+              <td><span class="status">PURCHASE CLOSED</span></td>
+            </tr>
+            <tr>
+              <td>Savannah / Pooler Warehouse (Outsource Logistics)</td>
+              <td>3PL Warehouse</td>
+              <td class="num tabular">123,750 SF</td>
+              <td>Pooler, GA</td>
+              <td><span class="status">LEASED</span></td>
+            </tr>
+            <tr>
+              <td>Savannah 3PL / Overseas Warehouse</td>
+              <td>Industrial (3PL)</td>
+              <td class="num tabular">62,718 SF</td>
+              <td>Savannah, GA</td>
+              <td><span class="status">LEASED</span></td>
+            </tr>
+            <tr>
+              <td>Memphis Cold Storage — Seafood Wholesaler</td>
+              <td>Cold Storage</td>
+              <td class="num tabular">36,351 SF</td>
+              <td>Memphis, TN</td>
+              <td><span class="status">PURCHASE CLOSED</span></td>
+            </tr>
+            <tr>
+              <td>1200 Henry St — Industrial Asset Repositioning</td>
+              <td>Industrial</td>
+              <td class="num tabular">650,000 SF / 54 AC</td>
+              <td>Roanoke Rapids, NC 27870</td>
+              <td><span class="status">PURCHASE CLOSED</span></td>
+            </tr>
+            <tr>
+              <td>Concord Industrial Campus — Landowner JV</td>
+              <td>Land</td>
+              <td class="num tabular">±60 AC</td>
+              <td>Concord, NC</td>
+              <td><span class="status">JV / IN PROGRESS</span></td>
+            </tr>
+            <tr>
+              <td>Go Fresh 365 Cary</td>
+              <td>Retail</td>
+              <td class="num tabular">34,484 SF</td>
+              <td>Cary, NC</td>
+              <td><span class="status">LEASED</span></td>
+            </tr>
+            <tr>
+              <td>MF/TH Development — I-40 &amp; Cole Rd</td>
+              <td>Land</td>
+              <td class="num tabular">59.62 AC</td>
+              <td>Winston-Salem, NC</td>
+              <td><span class="status">IN PROGRESS</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="cta-panel contact" id="contact">
+    <div class="contact-inner">
+      <div>
+        <h2>Let's talk<br>about your site.</h2>
+        <p class="contact-lead">Whether you're buying, selling, or leasing industrial, storage, or land assets — or need site selection and landing support for U.S. expansion — reach out directly.</p>
+      </div>
+      <dl class="contact-fields">
+        <div class="field">
+          <dt>Cell / WhatsApp</dt>
+          <dd><a href="tel:+19192187146">919-218-7146</a></dd>
+        </div>
+        <div class="field">
+          <dt>Email</dt>
+          <dd><a href="mailto:dukarealty@gmail.com">dukarealty@gmail.com</a></dd>
+        </div>
+        <div class="field">
+          <dt>WeChat</dt>
+          <dd>candongcheng</dd>
+        </div>
+        <div class="field">
+          <dt>Brokerage</dt>
+          <dd>eXp Commercial &middot; Duka Real Estate &amp; Consulting</dd>
+        </div>
+        <div class="field">
+          <dt>License</dt>
+          <dd>NC-266401</dd>
+        </div>
+      </dl>
+    </div>
+    <div class="foot-line">
+      <span>&copy; Duka Real Estate</span>
+      <span>eXp Commercial &middot; Duka Real Estate &amp; Consulting &middot; Lic. NC-266401</span>
+    </div>
+  </footer>
+
+</div>
